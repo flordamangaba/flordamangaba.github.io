@@ -165,7 +165,7 @@
     const d = {
       'Tipo de inscrição': valor('tipo'), 'Vaga de dança': vaga, 'Nome completo': valor('nome'), 'Como gosta de ser chamado(a)': valor('apelido'),
       'Data de nascimento': nasc, 'Idade': String(idade()), 'Gênero': valor('genero'), 'WhatsApp do participante': valor('whatsapp'),
-      'Comunidade ou bairro': valor('comunidade'), 'Cidade': valor('cidade'), 'Como quer participar': part.join(', '), 'Qual item do boi': valor('item'),
+      'Comunidade ou bairro': valor('comunidade'), 'Cidade': valor('cidade'), 'Como quer participar': part.join(', '), 'Qual item do boi': valor('item_boi'),
       'Já participou da Flor da Mangaba': valor('ja_participou'), 'Como ficou sabendo': valor('como_soube'), 'Como pode contribuir': valor('contribuir'),
       'Camisa (tamanho)': valor('camisa'), 'Camisa (modelo)': valor('camisa_modelo'), 'Short (tamanho)': valor('short'), 'Calçado (número)': valor('calcado'),
       'Altura': valor('altura') ? valor('altura') + ' cm' : '', 'Dias disponíveis': valor('dias'), 'Turnos disponíveis': valor('turnos'),
