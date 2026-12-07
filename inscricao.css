@@ -96,3 +96,18 @@
 .insc-form legend::before { content: counter(etapa) ". "; }
 .insc-form[data-tipo=adulto] .so-menor, .insc-form[data-tipo=menor] .so-adulto { display: none !important; }
 .insc-form:not([data-tipo=menor]) legend .so-menor { display: none; }
+
+/* Cartão institucional (Projetos 2027) e notícia em destaque */
+.part-marca { height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; background: var(--padrao), var(--creme); background-size: 90px 90px, auto; border-bottom: 6px solid; border-image: var(--faixa) 1; }
+.part-marca .simbolo { width: 92px; }
+.part-marca span { font-family: 'Nunito', sans-serif; font-weight: 900; color: var(--vermelho); letter-spacing: .04em; }
+.part-item .etiqueta { margin-bottom: .5rem; }
+.noticia-destaque { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--branco); border-radius: 24px; overflow: hidden; box-shadow: 0 14px 34px rgba(26,20,19,.08); margin-bottom: 1.6rem; border-bottom: 8px solid var(--cor, var(--vermelho)); }
+.noticia-destaque img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.noticia-destaque > div { padding: 2rem; }
+.noticia-destaque time { font-size: .85rem; color: var(--vermelho); font-weight: 800; }
+.noticia-destaque h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--preto); margin: .4rem 0 .8rem; }
+.noticia-destaque p { color: var(--cinza); font-size: .96rem; }
+.noticia-destaque p + p { margin-top: .7rem; }
+.noticia-destaque .btn { margin-top: 1.2rem; }
+@media (max-width: 960px) { .noticia-destaque { grid-template-columns: 1fr; } .noticia-destaque img { max-height: 300px; } .noticia-destaque > div { padding: 1.5rem; } }
