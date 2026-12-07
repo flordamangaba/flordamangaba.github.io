@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
-  <link rel="stylesheet" href="inscricao.css?v=2">
+  <link rel="stylesheet" href="inscricao.css?v=3">
 </head>
 <body>
 <!-- ===================== MENU ===================== -->
@@ -134,7 +134,7 @@
     <p class="sobretitulo">Como funciona</p>
     <h2>Inscrição em 4 passos</h2>
     <ol class="passos">
-      <li><strong>Preencha a ficha</strong><span>Leva uns 10 minutos. Tenha em mãos os tamanhos de camisa, short e calçado.</span></li>
+      <li><strong>Preencha a ficha</strong><span>Leva uns 10 minutos. Para dança e itens, tenha em mãos os tamanhos de camisa, short e calçado.</span></li>
       <li><strong>Menores com a família</strong><span>Crianças e adolescentes são inscritos pela mãe, pelo pai ou pelo responsável, que autoriza a participação.</span></li>
       <li><strong>Confirmação</strong><span>A coordenação fala com você pelo WhatsApp para confirmar a vaga.</span></li>
       <li><strong>Bora ensaiar!</strong><span>As datas dos ensaios e encontros de 2027 são avisadas pelo WhatsApp e pelo Instagram.</span></li>
@@ -203,21 +203,8 @@
           <label class="campo">Como ficou sabendo da inscrição?<select name="como_soube" required><option value="">Escolha</option><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>Amigos ou família</option><option>Escola</option><option>Na sede ou nos ensaios</option><option>Outro</option></select></label>
           <label class="campo inteiro so-adulto">Como você pode contribuir com a Flor? <small>Conte o que sabe fazer, sua experiência e o que gostaria de fazer.</small><textarea name="contribuir" required maxlength="1500"></textarea></label>
         </div>
-      </fieldset>
-
-      <!-- 4. Equipe interna -->
-      <fieldset class="c-esporte" id="bloco-equipe" hidden>
-        <legend>Equipe interna: tamanhos e disponibilidade</legend>
-        <p class="ajuda">Para dançarinos, itens, coreógrafos e coordenadores. Usamos esses dados para camisas, shorts, calçados e figurinos.</p>
-        <div class="campos">
-          <label class="campo">Tamanho da camisa<select name="camisa" required><option value="">Escolha</option><optgroup label="Infantil"><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option></optgroup><optgroup label="Adulto"><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option><option>XGG</option></optgroup></select></label>
-          <label class="campo">Modelo da camisa<select name="camisa_modelo" required><option value="">Escolha</option><option>Tradicional</option><option>Baby look</option></select></label>
-          <label class="campo">Tamanho do short<select name="short" required><option value="">Escolha</option><optgroup label="Infantil"><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option></optgroup><optgroup label="Adulto"><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option><option>XGG</option></optgroup></select></label>
-          <label class="campo">Número do calçado<input type="number" name="calcado" required min="18" max="48" inputmode="numeric"></label>
-          <label class="campo">Altura (em cm) <small>Ajuda no figurino. Ex.: 158</small><input type="number" name="altura" required min="70" max="230" inputmode="numeric"></label>
-        </div>
-        <div class="grupo" data-obrigatorio="dias" data-rotulo="Dias em que pode ensaiar" style="margin-top:1.1rem">
-          <p>Dias em que pode ensaiar</p>
+        <div class="grupo" data-obrigatorio="dias" data-rotulo="Dias em que pode participar" style="margin-top:1.1rem">
+          <p>Em que dias você pode participar das atividades da Flor? <small style="font-weight:400;color:var(--cinza)">Ensaios, oficinas, projetos, eventos e mutirões.</small></p>
           <div class="opcoes">
             <label><input type="checkbox" name="dias" value="Segunda"> Segunda</label>
             <label><input type="checkbox" name="dias" value="Terça"> Terça</label>
@@ -228,13 +215,26 @@
             <label><input type="checkbox" name="dias" value="Domingo"> Domingo</label>
           </div>
         </div>
-        <div class="grupo" data-obrigatorio="turnos" data-rotulo="Turnos" style="margin-top:1.1rem">
-          <p>Turnos</p>
+        <div class="grupo" data-obrigatorio="turnos" data-rotulo="Turnos em que pode participar" style="margin-top:1.1rem">
+          <p>Em quais turnos?</p>
           <div class="opcoes">
             <label><input type="checkbox" name="turnos" value="Manhã"> Manhã</label>
             <label><input type="checkbox" name="turnos" value="Tarde"> Tarde</label>
             <label><input type="checkbox" name="turnos" value="Noite"> Noite</label>
           </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Equipe interna -->
+      <fieldset class="c-esporte" id="bloco-equipe" hidden>
+        <legend>Equipe interna: tamanhos</legend>
+        <p class="ajuda">Para dançarinos, itens, coreógrafos e coordenadores. Usamos esses dados para camisas, shorts, calçados e figurinos.</p>
+        <div class="campos">
+          <label class="campo">Tamanho da camisa<select name="camisa" required><option value="">Escolha</option><optgroup label="Infantil"><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option></optgroup><optgroup label="Adulto"><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option><option>XGG</option></optgroup></select></label>
+          <label class="campo">Modelo da camisa<select name="camisa_modelo" required><option value="">Escolha</option><option>Tradicional</option><option>Baby look</option></select></label>
+          <label class="campo">Tamanho do short<select name="short" required><option value="">Escolha</option><optgroup label="Infantil"><option>2</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option></optgroup><optgroup label="Adulto"><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option><option>XGG</option></optgroup></select></label>
+          <label class="campo">Número do calçado<input type="number" name="calcado" required min="18" max="48" inputmode="numeric"></label>
+          <label class="campo">Altura (em cm) <small>Ajuda no figurino. Ex.: 158</small><input type="number" name="altura" required min="70" max="230" inputmode="numeric"></label>
         </div>
       </fieldset>
 
@@ -391,6 +391,6 @@
 
 <div class="aviso" role="status" aria-live="polite"></div>
 <script src="site.js"></script>
-<script src="inscricao.js?v=2"></script>
+<script src="inscricao.js?v=3"></script>
 </body>
 </html>
