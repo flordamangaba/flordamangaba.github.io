@@ -1,0 +1,113 @@
+/* Estilos das páginas do Mangaba Fest (mangabafest*.html) */
+/* Estilos só desta página */
+.mf-capa { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--vinho); }
+.mf-capa > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.mf-capa::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(26,20,19,.15) 0%, rgba(26,20,19,.35) 45%, rgba(110,10,16,.92) 100%); }
+.mf-capa .container { position: relative; z-index: 2; padding: 6rem 0 3.5rem; }
+.mf-capa .sobretitulo { color: var(--amarelo); }
+.mf-capa h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1; margin-bottom: 1rem; }
+.mf-capa h1 em { font-style: normal; color: var(--amarelo); }
+.mf-capa p.sub { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 620px; margin-bottom: 1.8rem; color: #fbeaea; }
+.mf-capa .botoes { display: flex; flex-wrap: wrap; gap: 1rem; }
+.menu a.ativo { color: var(--vermelho); }
+
+.mf-numeros { background: var(--creme); }
+.mf-numeros .grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 2.2rem 0; text-align: center; }
+.mf-numeros strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--vermelho); line-height: 1.1; }
+.mf-numeros span { font-size: .9rem; color: var(--cinza); }
+
+.mf-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+.mf-intro .fotos-duplas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.mf-intro .fotos-duplas img { border-radius: var(--raio); aspect-ratio: 3 / 4; object-fit: cover; width: 100%; box-shadow: 0 18px 40px rgba(110,10,16,.18); }
+.mf-intro .fotos-duplas img:last-child { margin-top: 2.5rem; }
+
+.mf-galeria { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 260px; gap: 1rem; }
+.mf-galeria figure { position: relative; overflow: hidden; border-radius: var(--raio); background: var(--vinho); }
+.mf-galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mf-galeria figure:hover img { transform: scale(1.05); }
+.mf-galeria figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .9rem .7rem; font-size: .82rem; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+.mf-galeria .alta { grid-row: span 2; }
+
+.mf-elenco { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; }
+.mf-elenco .boi { display: flex; gap: 1.4rem; align-items: center; background: #fff; border-radius: var(--raio); padding: 1.2rem 1.4rem; margin-top: 1.6rem; box-shadow: 0 6px 20px rgba(26,20,19,.06); }
+.mf-elenco .boi img { width: 70px; flex-shrink: 0; }
+.mf-elenco .boi p { margin: 0; color: var(--cinza); font-size: .95rem; }
+.mf-elenco .foto img { border-radius: var(--raio); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 18px 40px rgba(110,10,16,.15); }
+.lista-check { list-style: none; margin-top: 1.2rem; }
+.lista-check li { position: relative; padding-left: 1.9rem; margin-bottom: .7rem; }
+.lista-check li::before { content: ''; position: absolute; left: 0; top: .35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--cor, var(--vermelho)); }
+.lista-check li:nth-child(5n+2) { --cor: var(--verde-folha); }
+.lista-check li:nth-child(5n+3) { --cor: var(--limao); }
+.lista-check li:nth-child(5n+4) { --cor: var(--laranja); }
+.lista-check li:nth-child(5n+5) { --cor: var(--amarelo); }
+
+.mf-historia { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; }
+.mf-memoria { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 150px; gap: .8rem; }
+.mf-memoria img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.mf-memoria .larga { grid-column: span 2; }
+.mf-memoria .alta { grid-row: span 2; }
+.legenda-memoria { font-size: .85rem; margin-top: .8rem; opacity: .85; }
+
+.mf-apoio { text-align: center; }
+.mf-apoio p { max-width: 640px; margin: 0 auto 1.8rem; }
+.mf-apoio .botoes { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+@media (max-width: 960px) {
+  .mf-intro, .mf-elenco, .mf-historia { grid-template-columns: 1fr; gap: 2rem; }
+  .mf-galeria { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
+  .mf-numeros .grade { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .mf-galeria { grid-auto-rows: 190px; gap: .6rem; }
+  .mf-memoria { grid-auto-rows: 110px; }
+}
+
+/* Acervo por ano */
+.acervo-grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 1.8rem; }
+.acervo-ano { position: relative; display: block; height: 190px; border-radius: var(--raio); overflow: hidden; text-decoration: none; background: var(--padrao), var(--creme); background-size: 90px 90px, auto; color: var(--texto); transition: transform .2s, box-shadow .2s; }
+.acervo-ano:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+.acervo-marca { position: absolute; inset: 0 0 auto 0; height: 105px; display: grid; place-items: center; }
+.acervo-marca .simbolo { width: 70px; opacity: .9; }
+.acervo-texto { position: absolute; left: 0; right: 0; bottom: 0; padding: .7rem .9rem .8rem; }
+.acervo-texto strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.7rem; line-height: 1; color: var(--vermelho); }
+.acervo-texto small { display: block; font-size: .8rem; color: var(--cinza); margin-top: .2rem; }
+.acervo-texto em { display: block; font-style: normal; font-weight: 800; font-size: .74rem; color: var(--vinho); opacity: .75; margin-top: .25rem; }
+.acervo-pronto { grid-column: span 2; grid-row: span 2; height: auto; min-height: 396px; background: var(--vinho); color: #fff; }
+.acervo-pronto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: transform .4s; }
+.acervo-pronto:hover img { transform: scale(1.04); }
+.acervo-pronto .acervo-texto { padding: 3rem 1.3rem 1.2rem; background: linear-gradient(transparent, rgba(26,20,19,.9)); }
+.acervo-pronto .acervo-texto strong { color: #fff; font-size: 3rem; }
+.acervo-pronto .acervo-texto small { color: #fbeaea; font-size: .95rem; }
+.acervo-pronto .acervo-texto em { color: var(--amarelo); opacity: 1; font-size: .9rem; }
+
+.anos-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
+.anos-nav a { text-decoration: none; font-weight: 800; padding: .45rem .9rem; border-radius: 999px; background: var(--branco); border: 2px solid var(--areia); color: var(--vinho); font-size: .92rem; }
+.anos-nav a:hover { border-color: var(--vermelho); }
+.anos-nav a.atual { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+
+.mf-galeria-15 .larga { grid-column: 1 / -1; grid-row: span 2; }
+
+/* Páginas em construção */
+.obra-capa { background: var(--padrao-branco), var(--vermelho); background-size: 90px 90px, auto; color: #fff; padding: 5rem 0 3rem; }
+.obra-capa .sobretitulo { color: var(--amarelo); }
+.obra-capa h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; }
+.obra-capa h1 em { font-style: normal; color: var(--amarelo); }
+.obra { max-width: 720px; text-align: center; }
+.obra-selo { display: inline-flex; flex-direction: column; align-items: center; gap: .5rem; background: var(--padrao), var(--branco); background-size: 90px 90px, auto; border-radius: 24px; padding: 1.6rem 2.4rem; margin-bottom: 1.6rem; box-shadow: 0 10px 26px rgba(26,20,19,.08); border-bottom: 6px solid; border-image: var(--faixa) 1; }
+.obra-selo .simbolo { width: 110px; }
+.obra-selo span { font-family: 'Nunito', sans-serif; font-weight: 900; color: var(--laranja); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
+.obra-fato { font-weight: 700; color: var(--vinho); }
+.obra p { color: var(--cinza); }
+.obra p a { color: var(--vermelho); font-weight: 700; }
+.botoes-centro { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.8rem; }
+
+@media (max-width: 960px) {
+  .acervo-grade { grid-template-columns: repeat(3, 1fr); }
+  .acervo-pronto { grid-column: 1 / -1; grid-row: auto; min-height: 300px; }
+}
+@media (max-width: 520px) {
+  .acervo-grade { grid-template-columns: repeat(2, 1fr); }
+  .acervo-ano { height: 160px; }
+  .acervo-marca { height: 90px; }
+  .acervo-marca .simbolo { width: 56px; }
+}
