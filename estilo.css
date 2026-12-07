@@ -388,3 +388,55 @@ img { max-width: 100%; height: auto; display: block; }
   .explorar-item { height: 240px; }
   .news-form { grid-template-columns: 1fr; padding: 1.2rem; }
 }
+
+/* Capa institucional (sem foto), usada na Transparência */
+.pg-capa-inst { background: var(--padrao-branco), linear-gradient(120deg, var(--vermelho) 0%, var(--vinho) 100%); background-size: 90px 90px, auto; }
+.pg-capa-inst::before { display: none; }
+.capa-inst-arte { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; padding-right: max(4vw, calc((100vw - 1140px) / 2)); pointer-events: none; }
+.capa-inst-selo { display: flex; flex-direction: column; align-items: center; gap: .8rem; background: var(--padrao), var(--creme); background-size: 90px 90px, auto; border-radius: 32px; padding: 2.2rem 2.6rem 1.6rem; box-shadow: 0 24px 60px rgba(0,0,0,.28); border-bottom: 10px solid; border-image: var(--faixa) 1; transform: rotate(-3deg); }
+.capa-inst-selo .simbolo { width: min(240px, 22vw); color: var(--vermelho); }
+.capa-inst-selo span { font-family: 'Nunito', sans-serif; font-weight: 900; color: var(--vermelho); text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; }
+@media (max-width: 960px) { .capa-inst-arte { align-items: flex-start; justify-content: center; padding: 2rem 0 0; } .capa-inst-selo { padding: 1.2rem 1.6rem 1rem; } .capa-inst-selo .simbolo { width: 110px; } .pg-capa-inst .container { padding-top: 13rem; } }
+
+/* Projetos aprovados na Lei Rouanet (cards de apresentação) */
+.rouanet-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 1.8rem; align-items: stretch; }
+.rouanet-card { display: flex; flex-direction: column; background: var(--branco); border-radius: 24px; overflow: hidden; box-shadow: 0 14px 34px rgba(26,20,19,.09); }
+.rc-topo { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: 1rem 1.3rem; background: var(--padrao-branco), var(--cor, var(--vermelho)); background-size: 90px 90px, auto; color: #fff; }
+.rc-pronac { font-family: 'Nunito', sans-serif; font-weight: 900; letter-spacing: .06em; font-size: .95rem; }
+.rc-status { background: #fff; color: var(--verde); font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; border-radius: 999px; padding: .25rem .7rem; white-space: nowrap; }
+.rc-status::before { content: '● '; color: var(--verde-folha); }
+.rc-corpo { padding: 1.3rem 1.3rem .6rem; flex: 1; display: flex; flex-direction: column; }
+.rc-area { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--cor, var(--vermelho)); }
+.rouanet-card h3 { font-size: 1.35rem; color: var(--preto); margin: .3rem 0 .1rem; }
+.rc-sub { font-weight: 700; color: var(--cinza); font-size: .9rem; }
+.rc-resumo { color: var(--cinza); font-size: .9rem; margin: .8rem 0 1rem; }
+.rc-dados { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1rem; }
+.rc-dados div { background: var(--creme); border-radius: 12px; padding: .55rem .7rem; }
+.rc-dados dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--cinza); }
+.rc-dados dd { font-weight: 800; color: var(--preto); font-size: .88rem; line-height: 1.3; }
+.rc-dados div:first-child dd { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.15rem; color: var(--vermelho); }
+.rc-conta { margin-top: auto; border: 2px dashed var(--amarelo); border-radius: 16px; padding: .9rem 1rem; font-size: .88rem; background: #fffaf0; }
+.rc-conta-titulo { font-weight: 800; color: var(--vinho); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .3rem; }
+.rc-conta .btn { margin-top: .6rem; }
+.rc-rodape { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: 1rem 1.3rem 1.3rem; }
+.rc-link { color: var(--vermelho); font-weight: 700; font-size: .88rem; }
+.rouanet-como { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.6rem 2.4rem; align-items: start; margin-top: 2rem; background: var(--branco); border-radius: 22px; padding: 1.6rem 1.8rem; border-left: 6px solid var(--verde-folha); }
+.rouanet-como h3 { color: var(--verde); font-size: 1.3rem; margin-bottom: .4rem; }
+.rouanet-como p, .rouanet-como li { color: var(--cinza); font-size: .93rem; }
+.rouanet-como ul { list-style: none; }
+.rouanet-como li { padding: .3rem 0 .3rem 1.4rem; position: relative; }
+.rouanet-como li::before { content: ''; position: absolute; left: 0; top: .75rem; width: 10px; height: 10px; border-radius: 50%; background: var(--verde-folha); }
+.rouanet-como .pequeno { grid-column: 1 / -1; }
+
+/* Em breve 2027 */
+.breve-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.6rem; }
+.breve { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-top: 5px solid var(--cor); border-radius: var(--raio); padding: 1.3rem 1.4rem; }
+.breve .breve-tag { display: inline-block; background: var(--amarelo); color: var(--preto); font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; border-radius: 999px; padding: .2rem .7rem; margin-bottom: .7rem; }
+.breve h3 { color: #fff; font-size: 1.2rem; margin-bottom: .4rem; }
+.breve p { font-size: .92rem; }
+.breve .btn { margin-top: .9rem; }
+.breve.c-ambiente { --cor: var(--verde-folha); } .breve.c-cultura { --cor: var(--vermelho-vivo); } .breve.c-educacao { --cor: var(--amarelo); } .breve.c-infancia { --cor: var(--laranja); } .breve.c-esporte { --cor: var(--limao); } .breve.c-rede { --cor: #f0a0a6; }
+
+@media (max-width: 1100px) { .rouanet-grade { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 960px) { .breve-grade { grid-template-columns: 1fr 1fr; } .rouanet-como { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .rouanet-grade, .breve-grade { grid-template-columns: 1fr; } .rc-dados { grid-template-columns: 1fr; } .rc-rodape { flex-wrap: wrap; } }

@@ -1,4 +1,4 @@
-/* Estilos das páginas do Mangaba Fest (mangabafest*.html) */
+/* Estilos das páginas do Mangabafest (mangabafest*.html) */
 /* Estilos só desta página */
 .mf-capa { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--vinho); }
 .mf-capa > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
