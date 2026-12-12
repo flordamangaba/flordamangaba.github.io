@@ -15,3 +15,15 @@
 .assoc-manut .btn { font-size: 1.05rem; padding: 1rem 2rem; }
 .assoc-manut-nota { margin: 1.6rem 0 0 !important; font-size: .92rem; }
 .assoc-manut-nota a { color: var(--vermelho); font-weight: 700; }
+
+/* Consulte os associados */
+.assoc-lista-intro { max-width: 760px; color: var(--cinza); margin-bottom: 1.4rem; }
+.assoc-lista-intro a { color: var(--vermelho); font-weight: 700; }
+.assoc-busca { display: flex; flex-direction: column; gap: .4rem; max-width: 420px; margin-bottom: 1.4rem; font-weight: 700; }
+.assoc-busca input { font: inherit; padding: .8rem 1rem; border: 2px solid var(--areia); border-radius: 14px; background: var(--creme); }
+.assoc-busca input:focus { outline: none; border-color: var(--vermelho); }
+.assoc-lista { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .7rem; }
+.assoc-lista li { background: var(--creme); border-left: 5px solid var(--vermelho); border-radius: 12px; padding: .8rem 1rem; display: flex; flex-direction: column; }
+.assoc-lista li span { font-size: .85rem; color: var(--cinza); }
+.assoc-lista li.assoc-vazio { grid-column: 1 / -1; border-left-color: var(--areia); color: var(--cinza); }
+.assoc-resumo { margin-top: 1rem; font-size: .9rem; color: var(--cinza); }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css?v=4">
-  <link rel="stylesheet" href="associe.css?v=1">
+  <link rel="stylesheet" href="associe.css?v=2">
 </head>
 <body>
 <!-- ===================== MENU ===================== -->
@@ -66,6 +66,19 @@
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSfpmHZyhZmlK2n5nnPStRPUyOdt92IFvyqKXaf-H-ulbC_2pQ/viewform" class="btn" target="_blank" rel="noopener">Associe-se agora</a>
       <p class="assoc-manut-nota">Dúvidas? Escreva para <a href="mailto:flordamangaba@flordamangaba.com">flordamangaba@flordamangaba.com</a>.</p>
     </div>
+  </div>
+</section>
+
+<!-- ===================== CONSULTE OS ASSOCIADOS ===================== -->
+<!-- A lista vem sozinha da planilha "Associados AFM – Lista pública" (script "Admissoes de Associados AFM" na conta flordamangaba). -->
+<section id="associados" class="secao">
+  <div class="container">
+    <p class="sobretitulo">Transparência</p>
+    <h2>Consulte os associados</h2>
+    <p class="assoc-lista-intro">Lista pública dos associados admitidos pela Diretoria Executiva, com o mês de admissão. Por proteção, os nomes de associados menores de 18 anos não são publicados. Viu algo errado? Escreva para <a href="mailto:flordamangaba@flordamangaba.com">flordamangaba@flordamangaba.com</a>.</p>
+    <label class="assoc-busca"><span>Buscar por nome</span><input type="search" id="assoc-busca" placeholder="Digite um nome" autocomplete="off"></label>
+    <ul class="assoc-lista" id="assoc-lista" aria-live="polite"><li class="assoc-vazio">Carregando a lista…</li></ul>
+    <p class="assoc-resumo" id="assoc-resumo"></p>
   </div>
 </section>
 
@@ -120,5 +133,30 @@
 
 <div class="aviso" role="status" aria-live="polite"></div>
 <script src="site.js"></script>
+<script>
+(function () {
+  var lista = document.getElementById('assoc-lista'), resumo = document.getElementById('assoc-resumo'), busca = document.getElementById('assoc-busca'), dados = [];
+  function sem(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function mostrar() {
+    var q = sem(busca.value.trim()), itens = dados.filter(function (a) { return !q || sem(a.nome).indexOf(q) > -1; });
+    lista.innerHTML = '';
+    if (!itens.length) { var v = document.createElement('li'); v.className = 'assoc-vazio'; v.textContent = dados.length ? 'Nenhum associado encontrado com esse nome.' : 'A lista de associados será publicada após as primeiras admissões.'; lista.appendChild(v); return; }
+    itens.forEach(function (a) { var li = document.createElement('li'); var n = document.createElement('strong'); n.textContent = a.nome; var d = document.createElement('span'); d.textContent = a.admissao ? 'desde ' + a.admissao : ''; li.appendChild(n); li.appendChild(d); lista.appendChild(li); });
+  }
+  window.afmAssociados = function (r) {
+    dados = (r && r.associados) || []; mostrar();
+    var t = dados.length + (dados.length === 1 ? ' associado publicado' : ' associados publicados');
+    if (r && r.menores) t += ' e ' + r.menores + (r.menores === 1 ? ' associado menor de idade' : ' associados menores de idade');
+    if (r && /^\d{2}\/\d{2}\/\d{4}$/.test(r.atualizado)) t += ' · atualizado em ' + r.atualizado;
+    resumo.textContent = t + '.';
+  };
+  busca.addEventListener('input', mostrar);
+  var s = document.createElement('script');
+  s.src = 'https://script.google.com/macros/s/AKfycbxJrtsGNj5rDVbH262tDdWBle9Z0IoeHqAsNug3dKb0Rqurrbagj-r2bB0cdsP4WHw2QQ/exec?callback=afmAssociados';
+  s.onerror = function () { lista.innerHTML = '<li class="assoc-vazio">Não foi possível carregar a lista agora. Tente novamente mais tarde.</li>'; };
+  document.body.appendChild(s);
+})();
+</script>
+
 </body>
 </html>
