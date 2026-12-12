@@ -78,7 +78,7 @@
     };
     const reiniciar = () => {
       clearInterval(timer);
-      if (!semMovimento && !pausado) timer = setInterval(() => { if (!document.hidden) ir(atual + 1); }, 7000);
+      if (!semMovimento && !pausado) timer = setInterval(() => { if (!document.hidden) ir(atual + 1); }, 5000);
     };
 
     slider.querySelector('.slider-ant').addEventListener('click', () => { ir(atual - 1); reiniciar(); });
@@ -113,6 +113,7 @@
             const tempo = a.querySelector('time'), titulo = a.querySelector('h3'), p = a.querySelector('p'), img = a.querySelector('img');
             return {
               id: a.id,
+              link: a.dataset.link || '',
               data: tempo ? tempo.getAttribute('datetime') || '' : '',
               dataTexto: tempo ? tempo.textContent.trim() : '',
               titulo: titulo ? titulo.textContent.trim() : '',
@@ -134,7 +135,7 @@
           t.textContent = n.dataTexto;
           s.querySelector('h2').textContent = n.titulo;
           s.querySelector('.slide-resumo').textContent = n.resumo;
-          s.querySelector('.btn-amarelo').href = 'noticias.html#' + n.id;
+          s.querySelector('.btn-amarelo').href = n.link || ('noticias.html#' + n.id);
         });
         desenharPontos();
         ir(Math.min(atual, slides().length - 1));
