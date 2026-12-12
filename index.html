@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css?v=3">
-  <link rel="stylesheet" href="inscricao.css?v=5">
+  <link rel="stylesheet" href="inscricao.css?v=6">
 </head>
 <body>
 
@@ -90,8 +90,11 @@
   </div>
 </section>
 
-<!-- ===================== INSCRIÇÕES 2027 ===================== -->
-<section class="destaque-insc">
+<!-- ===================== SLIDER: INSCRIÇÕES 2027 + 2 ÚLTIMAS NOTÍCIAS ===================== -->
+<!-- As notícias são lidas sozinhas de noticias.html (as 2 mais recentes); as abaixo são só o texto de reserva. -->
+<section class="slider-home" aria-roledescription="carrossel" aria-label="Destaques da Associação">
+<div class="slider-trilho">
+<div class="slide destaque-insc ativo" role="group" aria-roledescription="slide" aria-label="Inscrições 2027">
   <img src="img/inscricoes/insc-home.webp" alt="Alegoria de pássaro vermelho com fogos e dançarinos na arena do Mangabafest 2026" loading="lazy">
   <div class="container destaque-insc-inner">
     <div>
@@ -108,6 +111,39 @@
       <div class="vaga-num vaga-infantil"><strong>15</strong><span>vagas para <b>dançarinos infantis</b></span><small>de 5 a 15 anos</small></div>
     </div>
   </div>
+</div>
+<div class="slide destaque-insc slide-noticia" role="group" aria-roledescription="slide" data-noticia>
+  <img src="img/quadra.webp" alt="" loading="lazy">
+  <div class="container destaque-insc-inner">
+    <div>
+      <p class="sobretitulo">Notícia · <time datetime="2026-09-22">22 de setembro de 2026</time></p>
+      <h2>Nova diretoria eleita e Estatuto atualizado</h2>
+      <p class="slide-resumo">Em Assembleia Geral, os associados elegeram a Diretoria Executiva e o Conselho Fiscal para 2026–2028 e aprovaram o novo Estatuto Social, que organiza a Associação para atuar como OSC em todas as suas áreas.</p>
+      <div class="botoes">
+        <a href="noticias.html#nova-diretoria-2026" class="btn btn-amarelo">Ler a notícia</a>
+        <a href="noticias.html" class="btn btn-claro">Todas as notícias</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide destaque-insc slide-noticia" role="group" aria-roledescription="slide" data-noticia>
+  <img src="img/amostra2.webp" alt="" loading="lazy">
+  <div class="container destaque-insc-inner">
+    <div>
+      <p class="sobretitulo">Notícia · <time datetime="2026-07-01">2026</time></p>
+      <h2>3ª Amostra Cultural reúne mais de 500 pessoas</h2>
+      <p class="slide-resumo">A terceira edição contou com os principais grupos folclóricos de Humaitá e a presença da convidada Isabeli Nogueira.</p>
+      <div class="botoes">
+        <a href="noticias.html#amostra-cultural-2026" class="btn btn-amarelo">Ler a notícia</a>
+        <a href="noticias.html" class="btn btn-claro">Todas as notícias</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<button type="button" class="slider-seta slider-ant" aria-label="Slide anterior">‹</button>
+<button type="button" class="slider-seta slider-prox" aria-label="Próximo slide">›</button>
+<div class="slider-pontos" role="tablist" aria-label="Escolher slide"></div>
 </section>
 
 <!-- ===================== EXPLORE ===================== -->
@@ -205,6 +241,6 @@
 </footer>
 
 <div class="aviso" role="status" aria-live="polite"></div>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>
