@@ -475,3 +475,18 @@ img { max-width: 100%; height: auto; display: block; }
 .dem-info a { color: var(--vermelho); font-weight: 700; }
 @media (max-width: 960px) { .dem-colunas { grid-template-columns: 1fr; } .dem-resumo { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .dem-cat summary { grid-template-columns: 1fr auto; } .dem-barra, .dem-pct { display: none; } .dem-cat li { grid-template-columns: 1fr auto; } .dem-cat li .dem-st { grid-column: 1; justify-self: start; } }
+
+/* Linha legal do rodapé */
+.rodape-legal { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.18); font-size: .8rem; color: #f0c9c9; }
+.rodape-legal a { color: var(--amarelo); }
+@media (max-width: 680px) { .rodape-legal { text-align: center; } }
+/* Páginas legais */
+.legal { max-width: 820px; }
+.legal h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 2.2rem 0 .8rem; }
+.legal p, .legal li { color: var(--texto); margin-bottom: .7rem; }
+.legal ul { padding-left: 1.3rem; margin-bottom: 1rem; }
+.legal a { color: var(--vermelho); font-weight: 700; }
+.legal table { width: 100%; border-collapse: collapse; margin: .6rem 0 1.2rem; font-size: .93rem; }
+.legal th { background: var(--verde); color: #fff; text-align: left; padding: .6rem .8rem; }
+.legal td { padding: .6rem .8rem; border-bottom: 1px solid var(--areia); vertical-align: top; }
+.legal .atualizado { color: var(--cinza); font-size: .9rem; }
