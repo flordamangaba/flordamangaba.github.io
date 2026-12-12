@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css?v=3">
-  <link rel="stylesheet" href="inscricao.css?v=5">
+  <link rel="stylesheet" href="inscricao.css?v=6">
 </head>
 <body>
 <!-- ===================== MENU ===================== -->
@@ -56,12 +56,15 @@
 <div class="faixa"></div>
 
 <!-- ===================== NOTÍCIAS ===================== -->
-<!-- Para adicionar uma notícia, copie um bloco <article class="noticia"> e coloque no topo da lista. -->
+<!-- Para adicionar uma notícia, copie um bloco <article class="noticia"> e coloque no topo da lista.
+     Dê um id único (ex.: id="nome-da-noticia") e, se quiser, uma foto em data-imagem="img/...".
+     As 2 notícias mais recentes (pela data em <time datetime>) aparecem sozinhas no slider da capa;
+     data-slider="nao" tira a notícia do slider. -->
 <section id="noticias" class="secao secao-creme">
   <div class="container">
     <p class="sobretitulo">Notícias</p>
     <h2>Novidades da Associação</h2>
-    <article class="noticia-destaque c-cultura">
+    <article id="inscricoes-2027" class="noticia-destaque c-cultura" data-slider="nao">
       <img src="img/inscricoes/insc-capa.webp" alt="Dançarinas da tribo do Boi-Bumbá Flor da Mangaba diante da alegoria no Mangabafest 2026" loading="lazy">
       <div>
         <time datetime="2026-12-07">7 de dezembro de 2026</time>
@@ -72,17 +75,17 @@
       </div>
     </article>
     <div class="lista-noticias">
-      <article class="noticia">
+      <article id="nova-diretoria-2026" class="noticia" data-imagem="img/quadra.webp">
         <time datetime="2026-09-22">22 de setembro de 2026</time>
         <h3>Nova diretoria eleita e Estatuto atualizado</h3>
         <p>Em Assembleia Geral, os associados elegeram a Diretoria Executiva e o Conselho Fiscal para 2026–2028 e aprovaram o novo Estatuto Social, que organiza a Associação para atuar como OSC em todas as suas áreas.</p>
       </article>
-      <article class="noticia c-cultura">
+      <article id="amostra-cultural-2026" class="noticia c-cultura" data-imagem="img/amostra2.webp">
         <time datetime="2026-07-01">2026</time>
         <h3>3ª Amostra Cultural reúne mais de 500 pessoas</h3>
         <p>A terceira edição contou com os principais grupos folclóricos de Humaitá e a presença da convidada Isabeli Nogueira.</p>
       </article>
-      <article class="noticia c-ambiente">
+      <article id="pontao-de-cultura" class="noticia c-ambiente" data-imagem="img/fotos-mangabafest/hist-galera.webp">
         <time datetime="2026-01-15">15 de janeiro de 2026</time>
         <h3>AFM é certificada como Pontão de Cultura</h3>
         <p>O Ministério da Cultura reconheceu a Associação como Pontão de Cultura da Política Nacional Cultura Viva, valorizando a formação e o fazer cultural na comunidade.</p>
