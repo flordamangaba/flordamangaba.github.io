@@ -618,3 +618,12 @@ a.rede-ico:hover { transform: translateY(-2px); filter: brightness(1.1); }
 @media (max-width: 960px) { .rouanet-grade, .sede-grade { grid-template-columns: 1fr; } .casa-etapas { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .casa-ficha, .casa-metas { grid-template-columns: 1fr; } }
 @media (min-width: 961px) { .pg-capa-inst .container > * { max-width: min(660px, 58%); } .pg-capa-inst h1 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); } }
+.sede-pix { margin-top: 1rem; background: var(--padrao-branco), var(--vermelho); background-size: 90px 90px, auto; color: #ffeaea; border-radius: 20px; padding: 1.3rem 1.3rem 1.1rem; box-shadow: 0 16px 36px rgba(110,10,16,.22); border-bottom: 8px solid; border-image: var(--faixa) 1; }
+.sede-pix-titulo { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.35rem; color: #fff; line-height: 1.2; margin-bottom: .3rem; }
+.sede-pix > p { font-size: .93rem; }
+.sede-pix-caixa { display: flex; gap: 1rem; align-items: center; background: rgba(255,255,255,.08); border: 1.5px dashed rgba(232,178,30,.85); border-radius: 16px; padding: .9rem; margin: .9rem 0 .6rem; }
+.sede-pix-caixa img { width: 130px; height: 130px; background: #fff; border-radius: 12px; padding: 6px; flex-shrink: 0; }
+.sede-pix .chave { color: var(--amarelo); font-weight: 900; font-size: 1.15rem; margin-bottom: .5rem; }
+.sede-pix .btn { margin: 0 .3rem .4rem 0; }
+@media (max-width: 1100px) and (min-width: 961px) { .sede-pix-caixa { flex-direction: column; text-align: center; } }
+@media (max-width: 420px) { .sede-pix-caixa { flex-direction: column; text-align: center; } }
