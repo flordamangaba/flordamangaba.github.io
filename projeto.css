@@ -1,0 +1,50 @@
+/* Páginas dos projetos Rouanet */
+.btn-wa { display: inline-flex; align-items: center; gap: .5rem; }
+.btn-wa svg { width: 1.25em; height: 1.25em; }
+.pj-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.4rem; align-items: center; }
+.pj-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.4rem; }
+.pj-numeros div { background: var(--branco); border-radius: 16px; padding: .9rem 1rem; border-left: 6px solid var(--vermelho); }
+.pj-numeros div:nth-child(2) { border-left-color: var(--verde-folha); }
+.pj-numeros div:nth-child(3) { border-left-color: var(--laranja); }
+.pj-numeros div:nth-child(4) { border-left-color: var(--amarelo); }
+.pj-numeros strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.9rem; line-height: 1; color: var(--preto); }
+.pj-numeros span { font-size: .88rem; color: var(--cinza); }
+.pj-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.pj-fotos img { width: 100%; aspect-ratio: 9 / 15; object-fit: cover; border-radius: 16px; display: block; }
+.pj-fotos img:nth-child(2) { transform: translateY(1.4rem); }
+.pj-entregas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1.4rem; }
+.pj-entregas li { background: var(--creme); border-radius: 14px; padding: 1rem 1.1rem; border-left: 6px solid var(--cor, var(--vermelho)); font-size: .93rem; color: var(--cinza); }
+.pj-entregas li strong { display: block; color: var(--preto); font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.05rem; margin-bottom: .2rem; }
+.pj-rouanet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.4rem 0; }
+.pj-rouanet div { background: rgba(255,255,255,.07); border: 1.5px dashed rgba(232,178,30,.7); border-radius: 16px; padding: 1rem 1.1rem; }
+.pj-rouanet strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2.2rem; color: var(--amarelo); line-height: 1.05; }
+.pj-prazo { background: var(--amarelo); color: var(--preto); display: inline-block; padding: .6rem 1rem; border-radius: 12px; margin: .4rem 0 1.2rem; }
+.pj-prazo strong { color: var(--preto); }
+.secao-escura .btn-wa { display: inline-flex; }
+.pj-cps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin: 1.4rem 0 .8rem; }
+.pj-cp { background: var(--branco); border-radius: 16px; padding: 1.1rem 1.2rem; box-shadow: 0 10px 26px rgba(26,20,19,.06); }
+.pj-cp h3 { margin: 0 0 .3rem; font-size: 1.08rem; }
+.pj-cp p { margin: 0; font-size: .92rem; color: var(--cinza); }
+.pj-final { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
+.pj-dados dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; margin: 1rem 0; font-size: .95rem; }
+.pj-dados dt { font-weight: 800; color: var(--preto); }
+.pj-dados dd { margin: 0; color: var(--cinza); }
+.pj-contato { background: var(--padrao-branco), var(--verde); background-size: 90px 90px, auto; color: #eef6f1; border-radius: var(--raio); padding: 1.6rem; }
+.pj-contato h2 { color: var(--branco); margin-top: 0; }
+.pj-contato .btn { display: flex; justify-content: center; margin: .7rem 0 0; }
+.pj-contato .btn-wa { background: #25D366; color: #0b2e17; font-size: 1.05rem; padding: 1rem 1.4rem; }
+.pj-contato .btn-wa:hover { background: #3ee07b; }
+.pj-contato .btn-contorno { color: var(--branco); border-color: rgba(255,255,255,.75); }
+.pj-contato .btn-contorno:hover { background: rgba(255,255,255,.14); }
+.pj-contato .pequeno { color: rgba(255,255,255,.8); margin-top: .9rem; text-align: center; }
+.wa-flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: .45rem; background: #25D366; color: #0b2e17; font-weight: 800; text-decoration: none; padding: .75rem 1.05rem; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+.wa-flutuante svg { width: 26px; height: 26px; }
+@media (max-width: 960px) {
+  .pj-intro, .pj-final { grid-template-columns: 1fr; }
+  .pj-entregas, .pj-cps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .pj-entregas, .pj-cps, .pj-rouanet { grid-template-columns: 1fr; }
+  .pj-dados dl { grid-template-columns: 1fr; gap: .1rem; }
+  .pj-dados dd { margin-bottom: .5rem; }
+}
