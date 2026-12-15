@@ -4,8 +4,8 @@
 // Enquanto AW_ID estiver vazio, nada é carregado nem enviado.
 // Rótulos: Google Ads > Metas > Conversões > (ação) > Configuração da tag.
 const AFM_ADS = {
-  AW_ID: '',            // ex.: 'AW-123456789'
-  ROTULOS: { inscricao: '', newsletter: '', whatsapp: '', pix: '' }
+  AW_ID: 'AW-18634574788',
+  ROTULOS: { inscricao: 'co9qCOW2_cwdEMSX1LVF', newsletter: '9LMYCJuDhM0dEMSX1LVF', whatsapp: 'tk1rCJ6DhM0dEMSX1LVF', pix: '2wTJCJmEhM0dEMSX1LVF' }
 };
 (function () {
   if (!AFM_ADS.AW_ID) { window.afmConversao = function () {}; return; }
