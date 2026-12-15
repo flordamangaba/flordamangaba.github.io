@@ -40,3 +40,33 @@
 .doe-escura .doe-resumo { color: var(--branco); }
 .doe-escura .doe-aviso { color: var(--amarelo); }
 .doe-escura .btn { background: var(--amarelo); color: var(--preto); }
+/* Campanha da sede (página da Casa) */
+.campanha-sede { background: var(--creme); }
+.meta-sede { margin: 1.2rem 0 0; max-width: 640px; }
+.meta-barra { height: 16px; background: var(--areia); border-radius: 999px; overflow: hidden; }
+.meta-barra span { display: block; height: 100%; width: 0; background: var(--faixa); border-radius: 999px; }
+.meta-texto { margin-top: .4rem; font-size: .95rem; }
+.campanha-grade { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 1.2rem; margin-top: 1.6rem; align-items: start; }
+.campanha-card { background: var(--branco); border-radius: var(--raio); padding: 1.3rem; box-shadow: 0 14px 34px rgba(26,20,19,.07); border-top: 6px solid var(--vermelho); }
+.campanha-card + .campanha-card { border-top-color: var(--verde-folha); }
+.campanha-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2rem; color: var(--vermelho); line-height: 1; margin: 0; }
+.campanha-num small { font-size: 1rem; margin-left: .15rem; }
+.campanha-card + .campanha-card .campanha-num { color: var(--verde); }
+.campanha-card h3 { margin: .4rem 0 .2rem; }
+.campanha-lista { list-style: none; padding: 0; margin: .9rem 0 0; font-size: .9rem; }
+.campanha-lista li { display: flex; justify-content: space-between; gap: .8rem; padding: .45rem 0; border-bottom: 1px dashed #e5dccc; }
+.campanha-lista li:last-child { border-bottom: 0; }
+.campanha-lista strong { white-space: nowrap; }
+.doe-sede { background: var(--padrao-branco), var(--verde); background-size: 90px 90px, auto; border: 0; box-shadow: 0 16px 36px rgba(31,77,54,.25); }
+.doe-sede .doe-valores { grid-template-columns: repeat(2, 1fr); }
+.doe-sede .doe-pix { flex-direction: column; text-align: center; }
+.doe-bens { margin-top: 2rem; background: var(--branco); border-radius: var(--raio); padding: 1.4rem; }
+.doe-bens h3 { margin-top: 0; }
+.bens-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: .8rem; }
+.bens-grade h4 { margin: 0 0 .3rem; font-family: 'Nunito', sans-serif; font-weight: 900; color: var(--vermelho); }
+.bens-grade p { font-size: .88rem; color: var(--cinza); margin: 0; }
+@media (max-width: 1000px) { .campanha-grade { grid-template-columns: 1fr 1fr; } .doe-sede { grid-column: 1 / -1; } .bens-grade { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .campanha-grade, .bens-grade { grid-template-columns: 1fr; } }
+.doe-escura .pequeno { color: rgba(255,255,255,.82); }
+.doe-escura .pix-titulo { color: var(--branco); }
+@media (max-width: 1000px) { .doe-sede { order: -1; } }

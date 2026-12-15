@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css?v=9">
+  <link rel="stylesheet" href="doe.css?v=3">
 </head>
 <body>
 <!-- ===================== MENU ===================== -->
@@ -127,19 +128,93 @@
           <li class="c-infancia"><strong>Artesanato e figurinos</strong> Mesa de trabalho para criação de peças, adereços e figurinos.</li>
         </ul>
         <div class="sede-pix">
-          <p class="sede-pix-titulo">Ajude a abrir as portas da Casa</p>
-          <p>Doe pelo PIX, de qualquer valor. Cada contribuição ajuda a equipar a sede e manter a leitura gratuita para a comunidade.</p>
-          <div class="sede-pix-caixa">
-            <img src="img/pix-qrcode.svg" alt="QR Code PIX da Associação Flor da Mangaba" width="150" height="150">
-            <div>
-              <p class="pequeno">Chave PIX (CNPJ)</p>
-              <p class="chave">30.980.423/0001-86</p>
-              <button class="btn btn-pequeno btn-amarelo" data-copiar="30980423000186">Copiar chave</button>
-              <button class="btn btn-pequeno btn-claro" data-copiar="00020126360014br.gov.bcb.pix0114309804230001865204000053039865802BR5925ASSOCIACAO FOLCLORICA CUL6008BRASILIA62070503***6304BDC2">PIX copia e cola</button>
-            </div>
-          </div>
-          <p class="pequeno">Favorecido: Associação Flor da Mangaba</p>
+          <p class="sede-pix-titulo">Ajude a abrir as portas da sede</p>
+          <p>Veja o que falta, quanto custa manter a sede aberta e doe pelo PIX.</p>
+          <a class="btn btn-amarelo" href="#campanha-sede">Ver a campanha e doar</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAMPANHA DA SEDE ===================== -->
+<!-- Projeto Sede: recursos próprios e doações (não é captação da Rouanet). Valores do documento "Projeto Sede Flor da Mangaba – Início das Atividades".
+     Para mostrar a barra de progresso, troque data-arrecadado pelo valor recebido (em reais). O PIX desta página sai com o identificador SEDE. -->
+<section id="campanha-sede" class="secao campanha-sede">
+  <div class="container">
+    <p class="sobretitulo">Campanha de doação · Projeto Sede</p>
+    <h2>Abra com a gente as portas da sede</h2>
+    <p class="intro">Para abrir a sede e mantê-la funcionando por 6 meses, até a Casa Flor da Mangaba ser captada, precisamos de <strong>R$ 22.410</strong>. O Projeto Sede é da Associação e é feito com recursos próprios e doações; não é a captação da Lei Rouanet.</p>
+
+    <div class="meta-sede" data-meta="22410" data-arrecadado="0">
+      <div class="meta-barra" hidden><span></span></div>
+      <p class="meta-texto" hidden></p>
+    </div>
+
+    <div class="campanha-grade">
+      <article class="campanha-card">
+        <p class="campanha-num">R$ 6.150</p>
+        <h3>Equipar a sede</h3>
+        <p class="pequeno">O que precisamos comprar se não vier em doação.</p>
+        <ul class="campanha-lista">
+            <li><span>Ilha para computadores (8 lugares, marceneiro local)</span><strong>R$ 2.500</strong></li>
+            <li><span>Impressora multifuncional</span><strong>R$ 900</strong></li>
+            <li><span>Mesa de corte rebatível de parede</span><strong>R$ 900</strong></li>
+            <li><span>Armário aéreo da secretaria</span><strong>R$ 600</strong></li>
+            <li><span>Kit de tesouras, réguas e fitas métricas</span><strong>R$ 300</strong></li>
+            <li><span>Roteador Wi-Fi</span><strong>R$ 250</strong></li>
+            <li><span>Filtros de linha (4)</span><strong>R$ 200</strong></li>
+            <li><span>Extintor de incêndio</span><strong>R$ 200</strong></li>
+            <li><span>Lixeiras e material de limpeza inicial</span><strong>R$ 200</strong></li>
+            <li><span>Kit de primeiros socorros</span><strong>R$ 100</strong></li>
+        </ul>
+      </article>
+      <article class="campanha-card">
+        <p class="campanha-num">R$ 2.710<small>/mês</small></p>
+        <h3>Manter a sede aberta</h3>
+        <p class="pequeno">Custo mensal estimado; a equipe é voluntária. Em 6 meses: R$ 16.260.</p>
+        <ul class="campanha-lista">
+            <li><span>Aluguel</span><strong>R$ 1.500</strong></li>
+            <li><span>Energia elétrica</span><strong>R$ 500</strong></li>
+            <li><span>Material de consumo das oficinas</span><strong>R$ 200</strong></li>
+            <li><span>Internet</span><strong>R$ 150</strong></li>
+            <li><span>Material de limpeza e higiene</span><strong>R$ 100</strong></li>
+            <li><span>Manutenção e pequenos reparos</span><strong>R$ 100</strong></li>
+            <li><span>Água</span><strong>R$ 80</strong></li>
+            <li><span>Papelaria e impressão</span><strong>R$ 80</strong></li>
+        </ul>
+      </article>
+      <div class="caixa-pix doe-caixa doe-escura doe-sede" data-txid="SEDE">
+        <p class="pix-titulo">Doe para a sede</p>
+        <div class="doe-valores" role="group" aria-label="Valor da doação">
+          <button type="button" class="doe-valor" data-valor="20">R$ 20</button>
+          <button type="button" class="doe-valor sugerido" data-valor="50">R$ 50<small>sugerido</small></button>
+          <button type="button" class="doe-valor" data-valor="100">R$ 100</button>
+          <button type="button" class="doe-valor" data-valor="200">R$ 200</button>
+        </div>
+        <label class="doe-outro" for="outro-valor">Outro valor (R$)
+          <input id="outro-valor" type="text" inputmode="decimal" placeholder="Ex.: 10" autocomplete="off">
+        </label>
+        <div class="doe-pix">
+          <div class="doe-qr" aria-live="polite"></div>
+          <div>
+            <p class="doe-resumo"></p>
+            <button type="button" class="btn doe-copiar" disabled>Copiar PIX</button>
+            <p class="doe-aviso pequeno" aria-live="polite"></p>
+            <p class="pequeno">R$ 100 compra o kit de primeiros socorros; R$ 200, o extintor; R$ 1.500 paga um mês de aluguel. No banco aparece o nome registrado: Associação Folclórica Cultural Flor da Mangaba.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doe-bens">
+      <h3>Prefere doar um item?</h3>
+      <p>Aceitamos móveis, eletrônicos e materiais novos ou usados em bom estado. Cada doação recebe um termo assinado. <a href="https://wa.me/5513981993674?text=Ol%C3%A1!%20Quero%20doar%20um%20item%20para%20a%20sede%20da%20Flor%20da%20Mangaba." target="_blank" rel="noopener">Combine pelo WhatsApp</a>.</p>
+      <div class="bens-grade">
+          <div><h4>Móveis</h4><p>Ilha para computadores · 14 cadeiras · cadeira de escritório · mesa redonda · 3 estantes para livros · mesa de corte de parede · mesa pequena · armário de materiais · armário aéreo · armário com chave</p></div>
+          <div><h4>Eletrônicos</h4><p>9 computadores (desktop ou notebook) · 8 fones com microfone · impressora multifuncional · roteador Wi-Fi · filtros de linha · TV ou projetor · caixa de som</p></div>
+          <div><h4>Eletrodomésticos</h4><p>2 ventiladores · bebedouro ou filtro de água · ferro de passar · frigobar · garrafa térmica ou cafeteira</p></div>
+          <div><h4>Materiais</h4><p>Cerca de 200 livros para o acervo · tecidos, linhas e materiais de artesanato · kit de tesouras e réguas · extintor · kit de primeiros socorros · material de limpeza · cortina para a janela · quadro branco</p></div>
       </div>
     </div>
   </div>
@@ -230,5 +305,7 @@
 
 <div class="aviso" role="status" aria-live="polite"></div>
 <script src="site.js?v=6"></script>
+<script src="qrcode.js?v=1"></script>
+<script src="doe.js?v=3"></script>
 </body>
 </html>

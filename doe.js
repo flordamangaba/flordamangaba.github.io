@@ -4,7 +4,7 @@
   const CHAVE = '30980423000186';
   const NOME = 'ASSOCIACAO FOLCLORICA CUL'; // como registrado no banco (máx. 25 letras)
   const CIDADE = 'BRASILIA';
-  const TXID = 'DOACAOSITE';
+  let TXID = 'DOACAOSITE'; // a caixa pode trocar com data-txid (ex.: SEDE)
 
   const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
   function crc16(s) {
@@ -26,8 +26,21 @@
   }
   window.afmBrcode = brcode; // usado no teste
 
+  // Meta da campanha (barra só aparece quando já houver valor arrecadado)
+  document.querySelectorAll('.meta-sede').forEach(m => {
+    const meta = Number(m.dataset.meta), feito = Number(m.dataset.arrecadado);
+    if (!meta || !feito) return;
+    const brl0 = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const pct = Math.min(100, Math.round(feito / meta * 100));
+    const barra = m.querySelector('.meta-barra'), texto = m.querySelector('.meta-texto');
+    barra.hidden = false; texto.hidden = false;
+    barra.querySelector('span').style.width = pct + '%';
+    texto.innerHTML = '<strong>' + brl0(feito) + '</strong> arrecadados de ' + brl0(meta) + ' (' + pct + '%)';
+  });
+
   const caixa = document.querySelector('.doe-caixa');
   if (!caixa) return;
+  if (caixa.dataset.txid) TXID = caixa.dataset.txid;
   const botoes = [...caixa.querySelectorAll('[data-valor]')];
   const outro = caixa.querySelector('#outro-valor');
   const qr = caixa.querySelector('.doe-qr');
