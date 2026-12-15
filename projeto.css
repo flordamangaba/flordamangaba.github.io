@@ -48,3 +48,13 @@
   .pj-dados dl { grid-template-columns: 1fr; gap: .1rem; }
   .pj-dados dd { margin-bottom: .5rem; }
 }
+.pj-cotas-tit { margin: 1.6rem 0 .6rem; }
+.pj-cotas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: .8rem; }
+.pj-cota { background: var(--branco); border-radius: 16px; padding: 1rem 1.1rem; border-top: 5px solid var(--amarelo); }
+.pj-cota.destaque { background: var(--vermelho); color: #ffeaea; border-top-color: var(--amarelo); }
+.pj-cota span { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+.pj-cota strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.6rem; line-height: 1.15; color: var(--preto); margin: .2rem 0; }
+.pj-cota.destaque strong { color: var(--branco); }
+.pj-cota small { font-size: .84rem; color: var(--cinza); }
+.pj-cota.destaque small { color: #ffeaea; }
+@media (max-width: 960px) { .pj-cotas { grid-template-columns: 1fr 1fr; } }
