@@ -1,4 +1,31 @@
 // Script comum do site da Associação Flor da Mangaba
+
+// Medição de conversões do Google Ad Grants (conta Google Ads 432-421-7811).
+// Enquanto AW_ID estiver vazio, nada é carregado nem enviado.
+// Rótulos: Google Ads > Metas > Conversões > (ação) > Configuração da tag.
+const AFM_ADS = {
+  AW_ID: '',            // ex.: 'AW-123456789'
+  ROTULOS: { inscricao: '', newsletter: '', whatsapp: '', pix: '' }
+};
+(function () {
+  if (!AFM_ADS.AW_ID) { window.afmConversao = function () {}; return; }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', AFM_ADS.AW_ID);
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AFM_ADS.AW_ID;
+  document.head.appendChild(s);
+  window.afmConversao = function (tipo) {
+    const r = AFM_ADS.ROTULOS[tipo];
+    if (r) gtag('event', 'conversion', { send_to: AFM_ADS.AW_ID + '/' + r });
+  };
+  // Cliques em qualquer link de WhatsApp do site
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]');
+    if (a) window.afmConversao('whatsapp');
+  }, true);
+})();
 (function () {
   const btn = document.querySelector('.menu-btn');
   const menu = document.querySelector('.menu');
@@ -13,6 +40,7 @@
   // Botões "copiar" do PIX
   const aviso = document.querySelector('.aviso');
   document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', async () => {
+    window.afmConversao('pix');
     try { await navigator.clipboard.writeText(b.dataset.copiar); aviso.textContent = 'Copiado! Agora é só colar no app do seu banco.'; }
     catch (e) { aviso.textContent = 'Não foi possível copiar. Chave: ' + b.dataset.copiar; }
     aviso.classList.add('visivel');
@@ -39,6 +67,7 @@
     try {
       await fetch(form.dataset.form, { method: 'POST', mode: 'no-cors', body: dados });
       form.reset();
+      window.afmConversao('newsletter');
       msg.textContent = 'Pronto! Você vai receber as novidades da Flor da Mangaba.';
     } catch (err) {
       msg.textContent = 'Não foi possível enviar agora. Tente de novo ou fale com a gente pelo WhatsApp.';

@@ -187,6 +187,7 @@
     try {
       await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: dados });
       erro.textContent = '';
+      if (window.afmConversao) window.afmConversao('inscricao');
       document.getElementById('sucesso-nome').textContent = d['Como gosta de ser chamado(a)'] || d['Nome completo'];
       document.getElementById('outra-crianca').hidden = tipo() !== 'menor';
       form.hidden = true; sucesso.hidden = false;
