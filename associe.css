@@ -1,5 +1,5 @@
 /* ===== Associe-se: banner da home e página associe-se.html ===== */
-.banner-associe { background: var(--padrao-branco), var(--verde); background-size: 90px 90px, auto; color: #e7f1ea; padding: 3rem 0; }
+.banner-associe { background: var(--padrao-branco), var(--verde); background-size: 90px 90px, auto; color: #e7f1ea; padding: 2.2rem 0; }
 .banner-associe-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .banner-associe .sobretitulo { color: var(--amarelo); }
 .banner-associe h2 { color: var(--branco); font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-bottom: .5rem; }

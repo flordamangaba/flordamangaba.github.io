@@ -51,8 +51,7 @@
   if (slider) {
     const slides = () => [...slider.querySelectorAll('.slide')];
     const pontos = slider.querySelector('.slider-pontos');
-    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let atual = 0, timer = null, pausado = false;
+        let atual = 0, timer = null;
 
     const desenharPontos = () => {
       pontos.textContent = '';
@@ -78,15 +77,11 @@
     };
     const reiniciar = () => {
       clearInterval(timer);
-      if (!semMovimento && !pausado) timer = setInterval(() => { if (!document.hidden) ir(atual + 1); }, 5000);
+      timer = setInterval(() => { if (!document.hidden) ir(atual + 1); }, 5000);
     };
 
     slider.querySelector('.slider-ant').addEventListener('click', () => { ir(atual - 1); reiniciar(); });
     slider.querySelector('.slider-prox').addEventListener('click', () => { ir(atual + 1); reiniciar(); });
-    slider.addEventListener('mouseenter', () => { pausado = true; reiniciar(); });
-    slider.addEventListener('mouseleave', () => { pausado = false; reiniciar(); });
-    slider.addEventListener('focusin', () => { pausado = true; reiniciar(); });
-    slider.addEventListener('focusout', () => { pausado = false; reiniciar(); });
     slider.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { ir(atual - 1); reiniciar(); }
       if (e.key === 'ArrowRight') { ir(atual + 1); reiniciar(); }
