@@ -583,3 +583,38 @@ a.rede-ico:hover { transform: translateY(-2px); filter: brightness(1.1); }
 .rodape a.rede-ico, .menu a.rede-ico { color: #fff; padding: 0; }
 .rodape a.rede-ico:hover { text-decoration: none; }
 @media (max-width: 960px) { .news-inner { grid-template-columns: 1fr; gap: 1.2rem; } }
+
+/* ===== Páginas de projeto (dez/2026) ===== */
+.rouanet-grade { grid-template-columns: repeat(2, 1fr); }
+.rouanet-card h3 a, .breve h3 a { color: inherit; text-decoration: none; }
+.rouanet-card h3 a:hover, .breve h3 a:hover { text-decoration: underline; text-decoration-color: var(--amarelo); }
+.rouanet-card.c-rede { --cor: var(--vinho); }
+.em-construcao { text-align: center; max-width: 720px; }
+.em-construcao-ico { display: block; font-size: 3rem; margin-bottom: .6rem; }
+.em-construcao p { color: var(--cinza); }
+.botoes-centro { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.6rem; }
+.casa-metas { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.casa-metas div { background: var(--branco); border-radius: var(--raio); padding: 1.1rem 1.2rem; border-top: 5px solid var(--cor); box-shadow: 0 6px 20px rgba(26,20,19,.05); }
+.casa-metas strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2.2rem; line-height: 1.1; color: var(--cor); }
+.casa-metas span { font-size: .92rem; color: var(--cinza); font-weight: 700; }
+.casa-meta-larga { grid-column: 1 / -1; }
+.casa-etapas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: et; }
+.casa-etapas li { background: var(--creme); border-radius: var(--raio); padding: 1.1rem 1.2rem; color: var(--cinza); font-size: .94rem; }
+.casa-etapas strong { display: block; color: var(--vermelho); font-family: 'Nunito', sans-serif; font-weight: 900; margin-bottom: .2rem; }
+.sede-grade { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: start; margin-top: 1.6rem; }
+.sede-planta { background: #fff; border-radius: 24px; padding: 1rem; box-shadow: 0 14px 34px rgba(26,20,19,.08); }
+.sede-planta .planta { width: 100%; height: auto; display: block; }
+.sede-planta figcaption { font-size: .84rem; color: var(--cinza); margin-top: .6rem; padding: 0 .4rem; }
+.sede-espacos ul { list-style: none; display: grid; gap: .7rem; }
+.sede-espacos li { background: #fff; border-radius: 14px; padding: .8rem 1rem; border-left: 6px solid var(--cor); font-size: .92rem; color: var(--cinza); }
+.sede-espacos li strong { display: block; color: var(--preto); font-family: 'Nunito', sans-serif; font-weight: 900; }
+.sede-status { margin-top: 1rem; background: var(--padrao-branco), var(--vermelho); background-size: 90px 90px, auto; color: #ffeaea; border-radius: 18px; padding: 1.1rem 1.2rem; font-size: .93rem; }
+.sede-status strong { color: #fff; }
+.sede-status .btn { margin-top: .8rem; background: var(--amarelo); color: var(--preto); }
+.casa-ficha { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.casa-ficha div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: .7rem .9rem; }
+.casa-ficha dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--amarelo); }
+.casa-ficha dd { font-weight: 800; color: #fff; font-size: .95rem; line-height: 1.3; }
+@media (max-width: 960px) { .rouanet-grade, .sede-grade { grid-template-columns: 1fr; } .casa-etapas { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .casa-ficha, .casa-metas { grid-template-columns: 1fr; } }
+@media (min-width: 961px) { .pg-capa-inst .container > * { max-width: min(660px, 58%); } .pg-capa-inst h1 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); } }
