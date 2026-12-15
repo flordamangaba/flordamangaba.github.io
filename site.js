@@ -12,7 +12,7 @@ const AFM_ADS = {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', AFM_ADS.AW_ID);
+  gtag('config', AFM_ADS.AW_ID, { allow_ad_personalization_signals: false });
   const s = document.createElement('script');
   s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AFM_ADS.AW_ID;
   document.head.appendChild(s);
