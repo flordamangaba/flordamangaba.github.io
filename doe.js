@@ -45,7 +45,7 @@
     qr.innerHTML = q.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
     qr.querySelector('svg').setAttribute('aria-label', 'QR Code PIX de ' + brl(valor));
     resumo.innerHTML = 'Doação de <strong>' + brl(valor) + '</strong> para a Associação Flor da Mangaba';
-    copiar.disabled = false; fiz.disabled = false;
+    copiar.disabled = false; if (fiz) fiz.disabled = false;
   }
   function escolhe(v, botao) {
     botoes.forEach(b => b.setAttribute('aria-pressed', b === botao));
@@ -68,7 +68,7 @@
     try { await navigator.clipboard.writeText(codigo); aviso.textContent = 'Código copiado! Abra o app do seu banco, escolha PIX copia e cola e cole.'; }
     catch (e) { aviso.textContent = 'Não foi possível copiar. Use o QR Code ou a chave CNPJ 30.980.423/0001-86.'; }
   });
-  fiz.addEventListener('click', () => {
+  if (fiz) fiz.addEventListener('click', () => {
     registra();
     obrigado.hidden = false;
     obrigado.scrollIntoView({ behavior: 'smooth', block: 'center' });

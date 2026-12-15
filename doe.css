@@ -28,3 +28,15 @@
   .doe-valores { grid-template-columns: repeat(2, 1fr); }
   .doe-pix { flex-direction: column; text-align: center; }
 }
+/* Versão no fundo verde (página Apoie) */
+.doe-escura { display: block; text-align: left; background: rgba(255,255,255,.07); box-shadow: none; border: 1.5px dashed rgba(232,178,30,.8); border-radius: var(--raio); padding: 1.3rem; }
+.doe-escura .pix-titulo { margin: 0 0 .6rem; }
+.doe-escura .doe-valor { background: transparent; color: var(--branco); border-color: rgba(255,255,255,.7); }
+.doe-escura .doe-valor[aria-pressed="true"] { background: var(--amarelo); border-color: var(--amarelo); color: var(--preto); }
+.doe-escura .doe-outro { color: var(--branco); }
+.doe-escura .doe-outro input { background: rgba(255,255,255,.95); }
+.doe-escura .doe-pix { border-top-color: rgba(232,178,30,.6); }
+.doe-escura .doe-qr { border: 0; }
+.doe-escura .doe-resumo { color: var(--branco); }
+.doe-escura .doe-aviso { color: var(--amarelo); }
+.doe-escura .btn { background: var(--amarelo); color: var(--preto); }

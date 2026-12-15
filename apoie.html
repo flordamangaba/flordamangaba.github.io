@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css?v=9">
+  <link rel="stylesheet" href="doe.css?v=2">
 </head>
 <body>
 <!-- ===================== MENU ===================== -->
@@ -69,16 +70,25 @@
       <h2>Faça parte dessa história</h2>
       <p>Sua doação mantém as atividades com crianças e jovens, os eventos culturais, o esporte e o lazer da comunidade de Humaitá. Também buscamos voluntários, parceiros, patrocinadores e empresas que queiram investir em projetos sociais e culturais.</p>
 
-      <div class="caixa-pix">
-        <img src="img/pix-qrcode.svg" alt="QR Code PIX da Associação Flor da Mangaba" width="170" height="170" class="qr">
-        <div>
-          <p class="pix-titulo">Doe pelo PIX</p>
-          <p class="pequeno">Chave PIX (CNPJ)</p>
-          <p class="chave">30.980.423/0001-86</p>
-          <button class="btn btn-pequeno" data-copiar="30980423000186">Copiar chave</button>
-          <button class="btn btn-pequeno btn-claro" data-copiar="00020126360014br.gov.bcb.pix0114309804230001865204000053039865802BR5925ASSOCIACAO FOLCLORICA CUL6008BRASILIA62070503***6304BDC2">PIX copia e cola</button>
-          <p class="pequeno">Favorecido: Associação Flor da Mangaba</p>
-          <a class="btn btn-pequeno btn-amarelo" href="doe.html">Doar com valor (R$ 10, 20, 50…)</a>
+      <div class="caixa-pix doe-caixa doe-escura">
+        <p class="pix-titulo">Doe pelo PIX</p>
+        <div class="doe-valores" role="group" aria-label="Valor da doação">
+          <button type="button" class="doe-valor" data-valor="10">R$ 10</button>
+          <button type="button" class="doe-valor sugerido" data-valor="20">R$ 20<small>sugerido</small></button>
+          <button type="button" class="doe-valor" data-valor="50">R$ 50</button>
+          <button type="button" class="doe-valor" data-valor="100">R$ 100</button>
+        </div>
+        <label class="doe-outro" for="outro-valor">Outro valor (R$)
+          <input id="outro-valor" type="text" inputmode="decimal" placeholder="Ex.: 5" autocomplete="off">
+        </label>
+        <div class="doe-pix">
+          <div class="doe-qr" aria-live="polite"></div>
+          <div>
+            <p class="doe-resumo"></p>
+            <button type="button" class="btn doe-copiar" disabled>Copiar PIX</button>
+            <p class="doe-aviso pequeno" aria-live="polite"></p>
+            <p class="pequeno">Ou use a chave CNPJ 30.980.423/0001-86. No banco aparece o nome registrado: Associação Folclórica Cultural Flor da Mangaba.</p>
+          </div>
         </div>
       </div>
       <a class="btn" href="https://wa.me/5513981993674?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Associa%C3%A7%C3%A3o%20Flor%20da%20Mangaba." target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -290,5 +300,7 @@
 
 <div class="aviso" role="status" aria-live="polite"></div>
 <script src="site.js?v=6"></script>
+<script src="qrcode.js?v=1"></script>
+<script src="doe.js?v=2"></script>
 </body>
 </html>
