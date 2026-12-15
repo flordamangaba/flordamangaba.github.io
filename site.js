@@ -16,9 +16,9 @@ const AFM_ADS = {
   const s = document.createElement('script');
   s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AFM_ADS.AW_ID;
   document.head.appendChild(s);
-  window.afmConversao = function (tipo) {
+  window.afmConversao = function (tipo, extra) {
     const r = AFM_ADS.ROTULOS[tipo];
-    if (r) gtag('event', 'conversion', { send_to: AFM_ADS.AW_ID + '/' + r });
+    if (r) gtag('event', 'conversion', Object.assign({ send_to: AFM_ADS.AW_ID + '/' + r }, extra || {}));
   };
   // Cliques em qualquer link de WhatsApp do site
   document.addEventListener('click', e => {
