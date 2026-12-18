@@ -5,6 +5,8 @@
 // Rótulos: Google Ads > Metas > Conversões > (ação) > Configuração da tag.
 const AFM_ADS = {
   AW_ID: 'AW-18634574788',
+  // Google Analytics 4 (conta "Associação Flor da Mangaba", propriedade flordamangaba.com)
+  GA4_ID: 'G-5XM2Y6XLPZ',
   ROTULOS: { inscricao: 'co9qCOW2_cwdEMSX1LVF', newsletter: '9LMYCJuDhM0dEMSX1LVF', whatsapp: 'tk1rCJ6DhM0dEMSX1LVF', pix: '2wTJCJmEhM0dEMSX1LVF' }
 };
 (function () {
@@ -13,6 +15,7 @@ const AFM_ADS = {
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
   gtag('config', AFM_ADS.AW_ID, { allow_ad_personalization_signals: false });
+  if (AFM_ADS.GA4_ID) gtag('config', AFM_ADS.GA4_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const s = document.createElement('script');
   s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AFM_ADS.AW_ID;
   document.head.appendChild(s);
