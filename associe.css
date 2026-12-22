@@ -27,3 +27,24 @@
 .assoc-lista li span { font-size: .85rem; color: var(--cinza); }
 .assoc-lista li.assoc-vazio { grid-column: 1 / -1; border-left-color: var(--areia); color: var(--cinza); }
 .assoc-resumo { margin-top: 1rem; font-size: .9rem; color: var(--cinza); }
+
+/* Benefícios dos associados */
+.benef { display: grid; grid-template-columns: 330px 1fr; gap: 2.4rem; align-items: stretch; margin-top: 1.8rem; }
+.benef-30 { background: var(--padrao-branco), var(--vermelho); background-size: 90px 90px, auto; color: var(--branco); border-radius: 28px; padding: 2.2rem; display: flex; flex-direction: column; justify-content: center; }
+.benef-30 strong { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 6.4rem; line-height: 1; color: #f5cf5b; }
+.benef-30 p { font-size: 1.15rem; font-weight: 600; margin-top: .8rem; }
+.benef ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.benef li { padding: 1.1rem 0; border-top: 2px solid var(--areia); }
+.benef h3 { font-size: 1.15rem; color: var(--verde); margin-bottom: .25rem; }
+.benef li p { color: var(--cinza); }
+.benef-breve { margin-top: 1.6rem; }
+.benef-direito { max-width: 760px; }
+.benef-dia { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.benef-dia ul { list-style: none; }
+.benef-dia li { padding: .9rem 0; border-top: 1px solid rgba(255,255,255,.25); }
+.benef-dia li b { color: #f5cf5b; }
+.benef-fim .container { max-width: 760px; text-align: center; }
+.benef-fim .btn { margin: 1.4rem 0; }
+.benef-fim .pequeno a { color: var(--vermelho); font-weight: 700; }
+@media (max-width: 860px) { .benef, .benef-dia { grid-template-columns: 1fr; gap: 1.4rem; } }
+@media (max-width: 560px) { .benef ul { grid-template-columns: 1fr; } }
