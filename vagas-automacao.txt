@@ -1,0 +1,208 @@
+/**
+ * Vagas da sede 2027 (Formação Flor da Mangaba)
+ * A ficha do site (vagas-2027.html) envia para o Formulário Google; aqui cada inscrição é conferida e classificada.
+ * Este arquivo usa prefixo "vagas" em tudo e NÃO altera as admissões de associados (Código.gs).
+ * Atenção: instalar() do Código.gs apaga todos os acionadores do projeto. Se rodar aquela função, rode vagasAcionadores() depois.
+ */
+var VAGAS_INSC_ID = '__INSC__'; // Inscrições 2027 (dançarinos)
+var VAGAS_POR_TURMA = 10, VAGAS_COTAS = { social: 5, filhos: 3, abertas: 2 };
+var VAGAS_CAMPOS = ['Protocolo', 'Turma', 'Nome completo', 'Como gosta de ser chamado(a)', 'Data de nascimento', 'Gênero', 'Comunidade ou bairro',
+  'WhatsApp do participante', 'Escola', 'Série ou ano', 'Turno da escola', 'É dançarino(a) da Flor', 'Critérios sociais', 'Filho(a) de associado',
+  'Nome do associado', 'Já participa das atividades', 'Responsável: nome', 'Responsável: parentesco', 'Responsável: WhatsApp', 'Responsável: e-mail',
+  'Contato de emergência', 'Cuidados e acessibilidade', 'Declaração do responsável', 'Autorização de participação', 'Ciência sobre entrada e saída',
+  'Aceite do regulamento', 'Autorização de uso dos dados', 'Uso de imagem e voz'];
+var VAGAS_EXTRAS = ['Situação', 'Conferência: dançarino', 'Conferência: associado', 'Grupo', 'Observações da equipe'];
+
+function vagasProp(k, v) { var p = PropertiesService.getScriptProperties(); if (v !== undefined) p.setProperty(k, v); return p.getProperty(k); }
+function vagasSS() { return SpreadsheetApp.openById(vagasProp('VAGAS_SS')); }
+function vagasAba() { var a = vagasSS().getSheets(); for (var i = 0; i < a.length; i++) if (a[i].getFormUrl()) return a[i]; throw new Error('Aba de respostas não encontrada'); }
+function vagasNorm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+function vagasInstalar() {
+  if (vagasProp('VAGAS_FORM')) throw new Error('Já instalado');
+  var pasta = subpasta('Vagas da Sede 2027');
+  var form = FormApp.create('Vagas da Sede 2027 - Flor da Mangaba (site)');
+  vagasProp('VAGAS_FORM', form.getId());
+  form.setDescription('Recebe a ficha do site flordamangaba.com. Não divulgar este link.');
+  try { form.setCollectEmail(false); } catch (e) {}
+  try { form.setRequireLogin(false); } catch (e) {}
+  VAGAS_CAMPOS.forEach(function (n) { form.addParagraphTextItem().setTitle(n).setRequired(false); });
+  try { form.setPublished(true); } catch (e) {}
+  var ss = SpreadsheetApp.create('Vagas da Sede 2027 - Inscrições');
+  vagasProp('VAGAS_SS', ss.getId());
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+  DriveApp.getFileById(form.getId()).moveTo(pasta);
+  DriveApp.getFileById(ss.getId()).moveTo(pasta);
+  SpreadsheetApp.flush();
+  Logger.log('FORM ' + form.getId() + ' SS ' + ss.getId());
+}
+
+function vagasPreparar() {
+  var ss = vagasSS(), sh = vagasAba(), h = cabecalhos(sh);
+  sh.setName('Inscrições');
+  VAGAS_EXTRAS.forEach(function (n) { if (!h[n]) sh.getRange(1, sh.getLastColumn() + 1).setValue(n); });
+  h = cabecalhos(sh);
+  sh.getRange(1, 1, 1, sh.getLastColumn()).setFontWeight('bold').setBackground('#1F4D36').setFontColor('#FFFFFF').setFontFamily('Nunito Sans');
+  sh.setFrozenRows(1);
+  var lista = function (v) { return SpreadsheetApp.newDataValidation().requireValueInList(v, true).build(); };
+  sh.getRange(2, h['Situação'], 500, 1).setDataValidation(lista(['Recebida', 'Confirmada', 'Duplicada', 'Fora do requisito', 'Desistiu']));
+  ['Conferência: dançarino', 'Conferência: associado'].forEach(function (n) { sh.getRange(2, h[n], 500, 1).setDataValidation(lista(['Confirmado', 'Conferir', 'Não se aplica'])); });
+  var p = ss.getSheetByName('Painel') || ss.insertSheet('Painel', 0);
+  p.getRange('A1:B9').setValues([
+    ['Vagas da Sede 2027', 'Associação Flor da Mangaba'],
+    ['Número do sorteio', ''],
+    ['Escolha uma ação', ''],
+    ['Última ação', ''],
+    ['Como classificar', 'Digite em B2 o número sorteado em público e escolha "Classificar vagas" em B3. O mesmo número gera sempre o mesmo resultado, e qualquer pessoa pode conferir.'],
+    ['Antes de classificar', 'Na aba Inscrições, resolva tudo o que estiver "Conferir". Quem continuar em "Conferir" não recebe a prioridade.'],
+    ['Resultado', 'Aparece na aba Resultado. "Enviar resultado por e-mail" avisa os responsáveis que informaram e-mail; os demais são avisados pelo WhatsApp.'],
+    ['Ordem das vagas', '1º dançarinos da Flor; depois até 5 sociais, até 3 filhos de associados e participantes e 2 abertas. O que sobra em um grupo passa para o seguinte.'],
+    ['Abrir ou fechar inscrições', 'O site e o formulário são liberados juntos. Peça ao Claude: "libere as vagas da sede".']]);
+  p.getRange('A1:B1').setFontWeight('bold').setFontSize(14).setBackground('#A3141F').setFontColor('#FFFFFF');
+  p.getRange('A2:A9').setFontWeight('bold').setFontColor('#1F4D36');
+  p.getRange('B2:B3').setBackground('#FBF6EC').setBorder(true, true, true, true, true, true, '#A3141F', SpreadsheetApp.BorderStyle.SOLID);
+  p.getRange('A1:B9').setFontFamily('Nunito Sans').setWrap(true).setVerticalAlignment('middle');
+  p.getRange('B2').setNumberFormat('@');
+  p.getRange('B3').setDataValidation(lista(['Classificar vagas', 'Enviar resultado por e-mail']));
+  p.setColumnWidth(1, 230); p.setColumnWidth(2, 620);
+  if (!ss.getSheetByName('Resultado')) ss.insertSheet('Resultado', 1);
+  var form = FormApp.openById(vagasProp('VAGAS_FORM')), ids = {};
+  form.getItems().forEach(function (it) {
+    var u = form.createResponse().withItemResponse(it.asParagraphTextItem().createResponse('x')).toPrefilledUrl();
+    ids[it.getTitle()] = (u.match(/entry\.\d+/) || [''])[0];
+  });
+  Logger.log('DADOS ' + JSON.stringify({ url: form.getPublishedUrl(), ids: ids }));
+}
+
+function vagasAcionadores() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (/^vagas/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+  var ss = vagasSS();
+  ScriptApp.newTrigger('vagasAoReceber').forSpreadsheet(ss).onFormSubmit().create();
+  ScriptApp.newTrigger('vagasAoEditar').forSpreadsheet(ss).onEdit().create();
+}
+function vagasAbrir() { FormApp.openById(vagasProp('VAGAS_FORM')).setAcceptingResponses(true); Logger.log('ABERTO'); }
+function vagasFechar() { FormApp.openById(vagasProp('VAGAS_FORM')).setAcceptingResponses(false); Logger.log('FECHADO'); }
+
+function vagasLer() {
+  var sh = vagasAba(), h = cabecalhos(sh), v = sh.getDataRange().getDisplayValues();
+  return { sh: sh, h: h, itens: v.slice(1).map(function (r, i) { var o = { linha: i + 2 }; Object.keys(h).forEach(function (k) { o[k] = r[h[k] - 1]; }); return o; }).filter(function (o) { return o['Nome completo']; }) };
+}
+function vagasIdade(txt) { // idade em 15/02/2027, início das aulas
+  var m = String(txt).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return null;
+  var a = 2027 - Number(m[3]); if (Number(m[2]) > 2 || (Number(m[2]) === 2 && Number(m[1]) > 15)) a--; return a;
+}
+function vagasSim(x) { return /^sim/i.test(String(x)); }
+
+function vagasAoReceber(e) {
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    var c = vagasLer(), linha = e && e.range ? e.range.getRow() : c.sh.getLastRow();
+    var i = c.itens.filter(function (x) { return x.linha === linha; })[0]; if (!i) return;
+    var set = function (k, v) { i[k] = v; c.sh.getRange(linha, c.h[k]).setValue(v); };
+    var idade = vagasIdade(i['Data de nascimento']);
+    var rep = c.itens.some(function (x) { return x.linha < linha && x['Situação'] !== 'Desistiu' && vagasNorm(x['Nome completo']) === vagasNorm(i['Nome completo']) && x['Data de nascimento'] === i['Data de nascimento']; });
+    set('Situação', idade === null || idade < 12 || idade > 17 ? 'Fora do requisito' : rep ? 'Duplicada' : 'Recebida');
+    var danca = 'Não se aplica';
+    if (vagasSim(i['É dançarino(a) da Flor'])) {
+      danca = 'Conferir';
+      var s = SpreadsheetApp.openById(VAGAS_INSC_ID).getSheets()[0], hs = cabecalhos(s);
+      if (s.getLastRow() > 1 && s.getDataRange().getDisplayValues().slice(1).some(function (r) {
+        return vagasNorm(r[hs['Nome completo'] - 1]) === vagasNorm(i['Nome completo']) && r[hs['Data de nascimento'] - 1] === i['Data de nascimento'] && r[hs['Vaga de dança'] - 1];
+      })) danca = 'Confirmado';
+    }
+    set('Conferência: dançarino', danca);
+    var filho = 'Não se aplica';
+    if (vagasSim(i['Filho(a) de associado'])) {
+      var n = vagasNorm(i['Nome do associado']);
+      filho = n && linhas().itens.some(function (a) { return a.status === 'Aprovado' && (vagasNorm(a.nome) === n || vagasNorm(a.social) === n); }) ? 'Confirmado' : 'Conferir';
+    } else if (vagasSim(i['Já participa das atividades'])) filho = 'Conferir';
+    set('Conferência: associado', filho);
+    set('Grupo', vagasGrupo(i));
+    var cf = cfg(), ok = i['Situação'] === 'Recebida', mail = i['Responsável: e-mail'];
+    var esc = function (t) { return String(t).replace(/[<>&"]/g, ''); };
+    enviar('flordamangaba@flordamangaba.com', 'Nova inscrição nas vagas da sede: ' + i['Protocolo'],
+      '<p>Turma: <b>' + esc(i['Turma']) + '</b> · Situação: <b>' + i['Situação'] + '</b> · Grupo: <b>' + i['Grupo'] + '</b></p>' +
+      '<p>Dançarino: ' + danca + ' · Associado ou participante: ' + filho + '</p><p><a href="' + vagasSS().getUrl() + '">Abrir a planilha</a></p>' + rodape(), cf);
+    if (ok && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(mail)) enviar(mail, 'Inscrição recebida: ' + i['Protocolo'],
+      '<p>Olá, ' + esc(i['Responsável: nome']) + '!</p><p>Recebemos a inscrição de <b>' + esc(i['Nome completo']) + '</b> nas vagas de 2027, turma da <b>' + esc(i['Turma']).toLowerCase() + '</b>.</p>' +
+      '<p>Guarde o protocolo: <b>' + esc(i['Protocolo']) + '</b>. O envio da ficha não garante a vaga. O resultado sai na data informada no site.</p>' + rodape(), cf);
+  } finally { lock.releaseLock(); }
+}
+
+function vagasGrupo(i) {
+  if (i['Conferência: dançarino'] === 'Confirmado') return 'Dançarinos';
+  if (i['Critérios sociais'] && !/^nenhum/i.test(i['Critérios sociais'])) return 'Social';
+  if (i['Conferência: associado'] === 'Confirmado') return 'Associados e participantes';
+  return 'Aberta';
+}
+
+/** Classificação pura (testável): devolve a lista em ordem, com a vaga usada. */
+function vagasClassificarLista(itens, semente, hash) {
+  var out = [];
+  ['Manhã', 'Tarde'].forEach(function (turma) {
+    var todos = itens.filter(function (i) { return i['Turma'] === turma && (i['Situação'] === 'Recebida' || i['Situação'] === 'Confirmada'); });
+    todos.forEach(function (i) { i.ordem = hash(semente + '|' + i['Protocolo']); });
+    todos.sort(function (a, b) { return a.ordem < b.ordem ? -1 : a.ordem > b.ordem ? 1 : 0; });
+    var livres = VAGAS_POR_TURMA, dentro = [];
+    var chama = function (filtro, max, nome) {
+      var n = 0;
+      todos.forEach(function (i) { if (n < max && livres > 0 && dentro.indexOf(i) < 0 && filtro(i)) { i.vaga = nome; dentro.push(i); n++; livres--; } });
+      return n;
+    };
+    var danca = function (i) { return i['Conferência: dançarino'] === 'Confirmado'; };
+    var social = function (i) { return !!i['Critérios sociais'] && !/^nenhum/i.test(i['Critérios sociais']); };
+    var filhos = function (i) { return i['Conferência: associado'] === 'Confirmado'; };
+    chama(danca, 99, 'Dançarinos');
+    var a = chama(social, VAGAS_COTAS.social, 'Social');
+    var maxF = VAGAS_COTAS.filhos + VAGAS_COTAS.social - a;
+    var b = chama(filhos, maxF, 'Associados e participantes');
+    chama(function () { return true; }, VAGAS_COTAS.abertas + maxF - b, 'Aberta');
+    dentro.forEach(function (i, n) { out.push([turma, n + 1, i['Protocolo'], i['Nome completo'], 'Selecionado(a)', i.vaga, i['Responsável: nome'], i['Responsável: WhatsApp'], i['Responsável: e-mail'], '']); });
+    var espera = todos.filter(function (i) { return dentro.indexOf(i) < 0; });
+    var peso = function (i) { return danca(i) ? 0 : social(i) ? 1 : filhos(i) ? 2 : 3; };
+    espera.sort(function (x, y) { return peso(x) - peso(y) || (x.ordem < y.ordem ? -1 : 1); });
+    espera.forEach(function (i, n) { out.push([turma, n + 1, i['Protocolo'], i['Nome completo'], 'Lista de espera', ['Dançarinos', 'Social', 'Associados e participantes', 'Aberta'][peso(i)], i['Responsável: nome'], i['Responsável: WhatsApp'], i['Responsável: e-mail'], '']); });
+  });
+  return out;
+}
+function vagasClassificar(semente) {
+  var c = vagasLer(), r = vagasClassificarLista(c.itens, semente, function (t) {
+    return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t).map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
+  });
+  var s = vagasSS().getSheetByName('Resultado'); s.clear();
+  var cab = ['Turma', 'Ordem', 'Protocolo', 'Nome', 'Resultado', 'Vaga', 'Responsável', 'WhatsApp', 'E-mail', 'Avisado em'];
+  s.getRange(1, 1, 1, 10).setValues([cab]).setFontWeight('bold').setBackground('#1F4D36').setFontColor('#FFFFFF');
+  if (r.length) { s.getRange(2, 1, r.length, 10).setNumberFormat('@'); s.getRange(2, 1, r.length, 10).setValues(r); }
+  s.setFrozenRows(1);
+  return r.length;
+}
+function vagasEnviarResultado() {
+  var s = vagasSS().getSheetByName('Resultado'), v = s.getDataRange().getValues(), n = 0, cf = cfg();
+  for (var k = 1; k < v.length; k++) {
+    var r = v[k]; if (r[9] || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(r[8]))) continue;
+    var sel = r[4] === 'Selecionado(a)', nome = String(r[3]).replace(/[<>&"]/g, '');
+    enviar(String(r[8]), 'Resultado das vagas 2027: ' + r[2], '<p>Olá!</p><p>' + (sel ?
+      '<b>' + nome + '</b> foi selecionado(a) para a turma da <b>' + String(r[0]).toLowerCase() + '</b>. A equipe vai confirmar a matrícula e o primeiro dia pelo WhatsApp.' :
+      '<b>' + nome + '</b> está na lista de espera da turma da <b>' + String(r[0]).toLowerCase() + '</b>, na posição ' + r[1] + '. Se abrir vaga, chamamos pelo WhatsApp.') + '</p>' + rodape(), cf);
+    s.getRange(k + 1, 10).setValue(fmt(new Date())); n++;
+  }
+  return n;
+}
+function vagasAoEditar(e) {
+  var s = e.range.getSheet(), a1 = e.range.getA1Notation();
+  if (s.getName() === 'Inscrições' && e.range.getRow() > 1) {
+    var c = vagasLer(), i = c.itens.filter(function (x) { return x.linha === e.range.getRow(); })[0];
+    if (i) c.sh.getRange(i.linha, c.h['Grupo']).setValue(vagasGrupo(i));
+    return;
+  }
+  if (s.getName() !== 'Painel' || a1 !== 'B3' || !e.range.getValue()) return;
+  var acao = e.range.getValue(), msg, sem = String(s.getRange('B2').getDisplayValue()).trim();
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    if (acao === 'Classificar vagas') msg = sem ? vagasClassificar(sem) + ' inscrição(ões) classificadas com o número ' + sem : 'Digite antes o número do sorteio em B2';
+    else msg = vagasEnviarResultado() + ' e-mail(s) enviados';
+  } catch (err) { msg = 'Erro: ' + err.message; }
+  finally { lock.releaseLock(); }
+  s.getRange('B4').setValue(Utilities.formatDate(new Date(), TZ, 'dd/MM/yyyy HH:mm') + ' · ' + msg);
+  e.range.clearContent();
+}
