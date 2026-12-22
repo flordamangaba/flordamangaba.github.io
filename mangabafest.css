@@ -111,3 +111,23 @@
   .acervo-marca { height: 90px; }
   .acervo-marca .simbolo { width: 56px; }
 }
+
+/* Anos do acervo com fotos */
+.acervo-foto { background: var(--vinho); color: #fff; }
+.acervo-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.acervo-foto:hover img { transform: scale(1.05); }
+.acervo-foto .acervo-texto { padding-top: 2.6rem; background: linear-gradient(transparent, rgba(26,20,19,.9)); }
+.acervo-foto .acervo-texto strong { color: #fff; }
+.acervo-foto .acervo-texto small { color: #fbeaea; }
+.acervo-foto .acervo-texto em { color: var(--amarelo); opacity: 1; }
+
+/* Galeria com poucas fotos */
+.mf-galeria-poucas { grid-template-columns: repeat(auto-fit, minmax(220px, 340px)); grid-auto-rows: 340px; justify-content: center; }
+
+/* Aviso de direito de imagem */
+.aviso-imagem { margin: 1.6rem auto 0; max-width: 760px; padding: .9rem 1.2rem; border-radius: 14px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fbeaea; font-size: .92rem; text-align: center; }
+.aviso-imagem strong { color: var(--amarelo); }
+.aviso-imagem a { color: #fff; font-weight: 800; }
+
+.intro + .mf-galeria { margin-top: 1.8rem; }
+.mf-galeria { grid-auto-flow: dense; }
